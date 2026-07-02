@@ -36,6 +36,9 @@ DATABASE_URL=postgresql+psycopg2://postgres:root@localhost:5432/booking_test
 SECRET_KEY=I-want-to-get-a-job-in-it-plz123
 ALGORITHM=HS256
 ACCESS_TOKEN_EXPIRE_MINUTES=30
+POSTGRES_USER=postgres
+POSTGRES_PASSWORD=postgres
+POSTGRES_DB=booking
 ```
 
 ## Локальный запуск
@@ -70,12 +73,12 @@ cp .env.example .env
 ### 4. Запуск приложения
 
 ```bash
-poetry run uvicorn app.main:app --reload
+poetry run uvicorn app.main:app --host 127.0.0.1 --port 8001
 ```
 
 Сервис будет доступен по адресу:
-- `http://localhost:8000`
-- Swagger UI: `http://localhost:8000/docs`
+- `http://127.0.0.1:8001`
+- Swagger UI: `http://127.0.0.1:8001/docs`
 
 ## Запуск через Docker Compose
 
@@ -83,6 +86,16 @@ poetry run uvicorn app.main:app --reload
 
 ```bash
 docker compose up --build
+```
+
+После запуска сервис будет доступен по адресу:
+- `http://localhost:8000`
+- Swagger UI: `http://localhost:8000/docs`
+
+Остановка контейнеров:
+
+```bash
+docker compose down
 ```
 
 Внутри Docker Compose приложение использует контейнерную БД по адресу `db:5432`, а не `localhost`.
